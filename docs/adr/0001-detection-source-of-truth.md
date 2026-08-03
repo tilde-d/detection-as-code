@@ -1,4 +1,4 @@
-# ADR 0001 — Detection source of truth: Sigma-first with a native KQL escape hatch
+# ADR 0001 - Detection source of truth: Sigma-first with a native KQL escape hatch
 
 - **Status:** Accepted
 - **Date:** 2026-07-29
@@ -6,15 +6,15 @@
 ## Context
 
 Every detection-as-code pipeline has to answer one question before anything else:
-*what does a detection author actually write?* Everything downstream — validation,
-testing, deployment, coverage reporting — is shaped by that answer.
+*what does a detection author actually write?* Everything downstream (validation,
+testing, deployment, coverage reporting) is shaped by that answer.
 
-This repo targets the Microsoft stack (Defender XDR / Sentinel), so the deployed
+This repo targets the Microsoft stack (Defender XDR and Sentinel), so the deployed
 artifact is always KQL. The question is whether KQL is the **source** or the **output**.
 
 Three options were considered.
 
-### Option A — Native KQL in YAML wrappers
+### Option A: Native KQL in YAML wrappers
 
 Author KQL directly, wrap it in YAML carrying the metadata envelope.
 
@@ -23,7 +23,7 @@ entire testable stage from the pipeline and reduces the project to a Sentinel
 deployment tool. It also doubles down on single-vendor lock-in, which is the exact
 weakness this repo exists to counter.
 
-### Option B — Pure Sigma, no exceptions
+### Option B: Pure Sigma, no exceptions
 
 Sigma as the only permitted input format.
 
@@ -34,11 +34,11 @@ arbitrary self-joins.
 
 The practical consequence is the disqualifying one: **purity would force the detection
 library to be selected by what the transpiler can express.** Any detection requiring a
-multi-table join or a self-join gets dropped — and those are precisely the detections
-with the most engineering substance. A repo full of trivially-portable single-table
+multi-table join or a self-join gets dropped, and those are precisely the detections
+with the most engineering substance. A repo full of trivially portable single-table
 rules proves the tool works and proves nothing about judgment.
 
-### Option C — Sigma-first, with a declared native KQL escape hatch
+### Option C: Sigma-first, with a declared native KQL escape hatch
 
 Sigma is the default and expected format. The schema additionally permits a
 `type: native_kql` rule that carries **the same metadata envelope, the same test
@@ -78,6 +78,6 @@ resistance:
 
 - Detections are chosen on threat-detection merit, not on transpiler capability.
 - The `native_kql_rationale` fields accumulate into a concrete, evidence-backed
-  document of Sigma's expressive limits — useful output in its own right.
+  document of Sigma's expressive limits, which is useful output in its own right.
 - The metadata envelope becomes the real contract, with the query language as an
   implementation detail beneath it. That is the correct architectural boundary.

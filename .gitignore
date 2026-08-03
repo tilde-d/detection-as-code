@@ -6,8 +6,8 @@
 # A pattern rather than a filename list, so a new local file is ignored by
 # default rather than by remembering to add it.
 #
-#   CLAUDE.local.md  — personal context (compensation, job-search detail)
-#   NOTES.local.md   — build journal; may be selectively published later
+#   CLAUDE.local.md  : personal context
+#   NOTES.local.md   : build journal, may be selectively published later
 # ---------------------------------------------------------------------------
 *.local.md
 
