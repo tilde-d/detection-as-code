@@ -1,0 +1,49 @@
+# ---------------------------------------------------------------------------
+# Local-only context. NEVER commit. This repository is intended to be public.
+#
+# The `.local.md` suffix is the convention for any file that stays on this
+# machine: personal context, the build journal, positioning notes for write-ups.
+# A pattern rather than a filename list, so a new local file is ignored by
+# default rather than by remembering to add it.
+#
+#   CLAUDE.local.md  — personal context (compensation, job-search detail)
+#   NOTES.local.md   — build journal; may be selectively published later
+# ---------------------------------------------------------------------------
+*.local.md
+
+# Secrets / environment
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+azure.auth
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Go
+/dacctl
+/dacctl.exe
+/bin/
+*.test
+
+# Generated pipeline output
+/out/
+/build/
+*.generated.kql
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

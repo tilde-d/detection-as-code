@@ -1,0 +1,40 @@
+# ---------------------------------------------------------------------------
+# Line endings.
+#
+# This repository is authored on Windows and consumed on Linux: the Kusto
+# emulator runs in a container, and CI runs on ubuntu-latest. Everything text
+# is normalized to LF in the repository AND in the working tree.
+#
+# `eol=lf` (rather than plain `text=auto`) is deliberate. Plain `text=auto`
+# stores LF but hands Windows a CRLF working tree, so files bind-mounted into
+# a Linux container still carry CR. Forcing LF in the working tree means the
+# bytes on disk are the bytes the container sees.
+#
+# The failure this prevents is not the loud one. A shell script with CRLF
+# fails obviously. A synthetic test event whose field value ends in \r
+# silently fails an equality comparison in KQL, and the test reports that the
+# detection did not fire.
+# ---------------------------------------------------------------------------
+* text=auto eol=lf
+
+# Explicitly binary. Without these, Git's heuristic may classify a file as
+# text and corrupt it during normalization.
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.gif    binary
+*.ico    binary
+*.pdf    binary
+*.zip    binary
+*.gz     binary
+*.whl    binary
+
+# Generated KQL and ATT&CK layer JSON are build output. Collapse them in pull
+# request diffs so review attention stays on the authored source.
+out/**            linguist-generated=true
+*.generated.kql   linguist-generated=true
+
+# GitHub language stats should reflect the pipeline tooling, not the volume of
+# detection content, and not vendored table schemas.
+detections/**     linguist-detectable=false
+tests/tables/**   linguist-vendored=true
